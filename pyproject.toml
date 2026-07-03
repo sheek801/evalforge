@@ -49,6 +49,11 @@ packages = ["src/evalforge"]
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 testpaths = ["tests"]
+# tests/test_examples.py imports the top-level `examples` package (custom
+# provider/scorer targets referenced by examples/**/suite_*.yaml). Without
+# this, `pytest` (unlike `python -m pytest`) doesn't put the repo root on
+# sys.path, and that import fails.
+pythonpath = ["."]
 
 [tool.ruff]
 line-length = 110

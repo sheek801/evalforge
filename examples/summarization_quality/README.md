@@ -16,8 +16,10 @@ those two categories.
 ## Run it
 
 ```bash
-evalforge run examples/summarization_quality/suite_lead_sentence.yaml --out /tmp/lead.json
-evalforge run examples/summarization_quality/suite_verbose.yaml --out /tmp/verbose.json
+# PYTHONPATH=. because this suite's provider is `type: custom` -- see the
+# RAG example's README for why that's needed for local, repo-relative targets.
+PYTHONPATH=. evalforge run examples/summarization_quality/suite_lead_sentence.yaml --out /tmp/lead.json
+PYTHONPATH=. evalforge run examples/summarization_quality/suite_verbose.yaml --out /tmp/verbose.json
 ```
 
 ## The result that motivates this example

@@ -23,10 +23,15 @@ not to demonstrate retrieval quality.
 ```bash
 pip install -e ".[dev]"   # from the repo root
 
-evalforge run examples/rag_faithfulness/suite_faithful.yaml \
+# PYTHONPATH=. is needed here specifically because this suite's provider is
+# `type: custom`, pointing at examples/rag_faithfulness/system_under_test.py --
+# the installed `evalforge` console script doesn't have the repo root on its
+# import path otherwise. Suites that only use built-in provider types
+# (mock/http/openai/anthropic) don't need this.
+PYTHONPATH=. evalforge run examples/rag_faithfulness/suite_faithful.yaml \
   --out /tmp/faithful.json
 
-evalforge run examples/rag_faithfulness/suite_hallucinating.yaml \
+PYTHONPATH=. evalforge run examples/rag_faithfulness/suite_hallucinating.yaml \
   --out /tmp/hallucinating.json
 
 evalforge diff /tmp/faithful.json /tmp/hallucinating.json

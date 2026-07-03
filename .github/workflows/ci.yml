@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install package with dev dependencies
+        run: pip install -e ".[dev]"
+
+      - name: Ruff (lint)
+        run: ruff check src tests examples
+
+      - name: Mypy (type check)
+        run: mypy src examples
+
+      - name: Pytest (with coverage)
+        run: pytest --cov=evalforge --cov-report=term-missing
+
+      - name: Run RAG faithfulness example end-to-end via the packaged CLI
+        env:
+          # The example's `type: custom` targets point at examples/, which
+          # isn't on the installed console script's import path otherwise.
+          PYTHONPATH: ${{ github.workspace }}
+        run: |
+          set -e
+          # Faithful pipeline must pass every case -- a real assertion, not a smoke test.
+          evalforge run examples/rag_faithfulness/suite_faithful.yaml \
+            --out /tmp/faithful.json --fail-under 1.0
+
+          # Hallucinating pipeline is *expected* to regress; `diff` exiting 1
+          # here is correct, so only fail the job if it exits with anything else.
+          evalforge run examples/rag_faithfulness/suite_hallucinating.yaml \
+            --out /tmp/hallucinating.json
+          if evalforge diff /tmp/faithful.json /tmp/hallucinating.json; then
+            echo "::error::expected evalforge diff to detect a regression here, but it reported none"
+            exit 1
+          fi
