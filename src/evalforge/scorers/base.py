@@ -23,6 +23,4 @@ class ScorerContext:
 class Scorer(Protocol):
     name: str
 
-    async def score(
-        self, case: EvalCase, output: str, ctx: ScorerContext | None = None
-    ) -> ScoreOutcome: ...
+    async def score(self, case: EvalCase, output: str, ctx: ScorerContext | None = None) -> ScoreOutcome: ...

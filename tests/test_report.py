@@ -20,14 +20,22 @@ def _report(run_id: str, results: list[EvalResult]) -> RunReport:
 
 def _passing(case_id: str) -> EvalResult:
     return EvalResult(
-        case_id=case_id, input="x", output="y", latency_ms=5.0, cost_usd=0.001,
+        case_id=case_id,
+        input="x",
+        output="y",
+        latency_ms=5.0,
+        cost_usd=0.001,
         scores=[ScoreOutcome(scorer="s", score=1.0, passed=True)],
     )
 
 
 def _failing(case_id: str) -> EvalResult:
     return EvalResult(
-        case_id=case_id, input="x", output="y", latency_ms=5.0, cost_usd=0.001,
+        case_id=case_id,
+        input="x",
+        output="y",
+        latency_ms=5.0,
+        cost_usd=0.001,
         scores=[ScoreOutcome(scorer="s", score=0.0, passed=False, reason="wrong")],
     )
 

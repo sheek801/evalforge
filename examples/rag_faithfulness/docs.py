@@ -15,8 +15,7 @@ DOCUMENTS: list[dict[str, str]] = [
     {
         "id": "refund-policy",
         "text": (
-            "Nimbus offers a full refund within 30 days of purchase for any paid plan, "
-            "no questions asked."
+            "Nimbus offers a full refund within 30 days of purchase for any paid plan, no questions asked."
         ),
     },
     {
@@ -36,8 +35,7 @@ DOCUMENTS: list[dict[str, str]] = [
     {
         "id": "encryption",
         "text": (
-            "All files uploaded to Nimbus are encrypted at rest using AES-256 "
-            "and in transit using TLS 1.3."
+            "All files uploaded to Nimbus are encrypted at rest using AES-256 and in transit using TLS 1.3."
         ),
     },
     {

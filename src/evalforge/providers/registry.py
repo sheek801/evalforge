@@ -30,6 +30,5 @@ def get_provider(provider_type: str, params: dict[str, Any]) -> Provider:
         return load_callable_or_instance(params["target"])
 
     raise ValueError(
-        f"Unknown provider type '{provider_type}'. Expected one of: "
-        "mock, http, openai, anthropic, custom."
+        f"Unknown provider type '{provider_type}'. Expected one of: mock, http, openai, anthropic, custom."
     )

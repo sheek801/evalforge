@@ -24,8 +24,7 @@ def test_suite_requires_cases_or_dataset():
 
 def test_load_suite_from_yaml_with_dataset(tmp_path):
     (tmp_path / "dataset.jsonl").write_text(
-        '{"id": "1", "input": "hi", "expected": "hey"}\n'
-        '{"id": "2", "input": "bye", "expected": "later"}\n',
+        '{"id": "1", "input": "hi", "expected": "hey"}\n{"id": "2", "input": "bye", "expected": "later"}\n',
         encoding="utf-8",
     )
     (tmp_path / "suite.yaml").write_text(
