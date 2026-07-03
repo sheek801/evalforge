@@ -32,9 +32,19 @@ async def test_exact_match_case_sensitive():
 @pytest.mark.asyncio
 async def test_regex_match_uses_case_expected_when_no_static_pattern():
     scorer = RegexMatchScorer()
-    case = EvalCase(id="1", input="x", expected=r"\d{3}-\d{4}")
-    assert (await scorer.score(case, "call 555-1234")).passed is True
+    case = EvalCase(id="1", input="x", expected="555-1234")
+    assert (await scorer.score(case, "call 555-1234 now")).passed is True
     assert (await scorer.score(case, "no number here")).passed is False
+
+
+@pytest.mark.asyncio
+async def test_regex_match_treats_case_expected_as_literal_not_regex():
+    """Expected values routinely contain regex metacharacters (price tags,
+    emails, percentages) that must not be interpreted as a pattern."""
+    scorer = RegexMatchScorer()
+    case = EvalCase(id="1", input="x", expected="$9.99")
+    assert (await scorer.score(case, "Nimbus Pro costs $9.99 per month")).passed is True
+    assert (await scorer.score(case, "Nimbus Pro costs 9999 per month")).passed is False
 
 
 @pytest.mark.asyncio

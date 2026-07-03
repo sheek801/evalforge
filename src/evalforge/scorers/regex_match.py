@@ -7,7 +7,13 @@ from evalforge.scorers.base import ScorerContext
 
 
 class RegexMatchScorer:
-    """Passes iff `pattern` (or `case.expected`, if no static pattern is given) is found in the output."""
+    """Passes iff `pattern` is found in the output.
+
+    If no static `pattern` is configured, falls back to `case.expected` —
+    matched as a *literal* substring (via `re.escape`), not as a regex,
+    since expected values routinely contain regex metacharacters (`$9.99`,
+    `a.b@c.com`, `50%`) that were never meant to be interpreted as a pattern.
+    """
 
     def __init__(self, pattern: str | None = None, *, flags: str = "", name: str = "regex_match") -> None:
         self.name = name
@@ -22,7 +28,7 @@ class RegexMatchScorer:
         self._re_flags = re_flags
 
     async def score(self, case: EvalCase, output: str, ctx: ScorerContext | None = None) -> ScoreOutcome:
-        pattern = self.pattern or str(case.expected)
+        pattern = self.pattern if self.pattern is not None else re.escape(str(case.expected))
         matched = re.search(pattern, output, self._re_flags) is not None
         return ScoreOutcome(
             scorer=self.name,
