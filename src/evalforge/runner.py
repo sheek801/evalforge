@@ -7,7 +7,7 @@ import asyncio
 import json
 import time
 import uuid
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from typing import Any
 
 from evalforge.cache import Cache
@@ -64,7 +64,7 @@ async def run_suite(suite: EvalSuiteConfig, *, cache: Cache | None = None) -> Ru
 
     cases = suite.resolve_cases()
     semaphore = asyncio.Semaphore(max(1, suite.concurrency))
-    started_at = datetime.now(UTC)
+    started_at = datetime.now(timezone.utc)
 
     async def run_one(case: EvalCase) -> EvalResult:
         async with semaphore:
@@ -108,7 +108,7 @@ async def run_suite(suite: EvalSuiteConfig, *, cache: Cache | None = None) -> Ru
             )
 
     results = await asyncio.gather(*(run_one(case) for case in cases))
-    finished_at = datetime.now(UTC)
+    finished_at = datetime.now(timezone.utc)
 
     return RunReport(
         run_id=uuid.uuid4().hex[:8],

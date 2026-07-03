@@ -38,7 +38,8 @@ class SemanticSimilarityScorer:
             # Both strings reduced to nothing after tokenization (e.g. pure punctuation).
             return ScoreOutcome(scorer=self.name, score=0.0, passed=False, reason="no shared vocabulary")
 
-        similarity = float(cosine_similarity(matrix[0], matrix[1])[0][0])
+        # Clamp: floating-point error can push cosine similarity a hair past 1.0.
+        similarity = max(0.0, min(1.0, float(cosine_similarity(matrix[0], matrix[1])[0][0])))
         passed = similarity >= self.threshold
         return ScoreOutcome(
             scorer=self.name,

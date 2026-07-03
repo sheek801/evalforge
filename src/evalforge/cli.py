@@ -49,13 +49,16 @@ def run(
 
     if fail_under is not None and report.pass_rate < fail_under:
         console.print(
-            f"\n[bold red]FAIL[/bold red]: pass rate {report.pass_rate:.1%} is below threshold {fail_under:.1%}"
+            f"\n[bold red]FAIL[/bold red]: pass rate {report.pass_rate:.1%} "
+            f"is below threshold {fail_under:.1%}"
         )
         raise typer.Exit(code=1)
 
 
 @app.command()
-def report(results_path: Path = typer.Argument(..., help="Path to a JSON report from `evalforge run`.")) -> None:
+def report(
+    results_path: Path = typer.Argument(..., help="Path to a JSON report from `evalforge run`."),
+) -> None:
     """Print a summary of a saved run."""
     _print_summary(load_json(results_path))
 

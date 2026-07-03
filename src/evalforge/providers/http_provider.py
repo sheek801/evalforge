@@ -26,12 +26,16 @@ class HttpProvider:
         headers: dict[str, str] | None = None,
         response_path: str = "output",
         timeout_s: float = 30.0,
+        transport: httpx.AsyncBaseTransport | None = None,
     ) -> None:
         self.name = name
         self.url = url
         self.headers = headers or {}
         self.response_path = response_path
         self.timeout_s = timeout_s
+        # Injectable so tests can swap in an httpx.MockTransport instead of
+        # hitting the network; production callers never set this.
+        self._transport = transport
 
     def _extract(self, body: dict[str, Any]) -> str:
         node: Any = body
@@ -40,7 +44,7 @@ class HttpProvider:
         return str(node)
 
     async def generate(self, prompt: str, *, context: dict[str, Any] | None = None) -> ProviderResponse:
-        async with httpx.AsyncClient(timeout=self.timeout_s) as client:
+        async with httpx.AsyncClient(timeout=self.timeout_s, transport=self._transport) as client:
             resp = await client.post(
                 self.url,
                 json={"prompt": prompt, "context": context or {}},

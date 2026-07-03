@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Protocol, runtime_checkable
 
 from evalforge.models import EvalCase, ScoreOutcome
+from evalforge.providers.base import Provider
 
 
 class ScorerContext:
@@ -14,7 +15,7 @@ class ScorerContext:
     (case, output, context) rather than reaching into the runner's internals.
     """
 
-    def __init__(self, judge_provider: object | None = None) -> None:
+    def __init__(self, judge_provider: Provider | None = None) -> None:
         self.judge_provider = judge_provider
 
 

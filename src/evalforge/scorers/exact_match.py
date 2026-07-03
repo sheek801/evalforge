@@ -7,7 +7,9 @@ from evalforge.scorers.base import ScorerContext
 class ExactMatchScorer:
     """Passes iff the output equals `case.expected` (after optional normalization)."""
 
-    def __init__(self, *, case_sensitive: bool = False, strip: bool = True, name: str = "exact_match") -> None:
+    def __init__(
+        self, *, case_sensitive: bool = False, strip: bool = True, name: str = "exact_match"
+    ) -> None:
         self.name = name
         self.case_sensitive = case_sensitive
         self.strip = strip
