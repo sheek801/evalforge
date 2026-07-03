@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from evalforge.models import EvalCase, ScoreOutcome
 from evalforge.scorers.base import ScorerContext
+from evalforge.util import tfidf_cosine_similarity
 
 
 class SemanticSimilarityScorer:
@@ -19,9 +20,6 @@ class SemanticSimilarityScorer:
         self.threshold = threshold
 
     async def score(self, case: EvalCase, output: str, ctx: ScorerContext | None = None) -> ScoreOutcome:
-        from sklearn.feature_extraction.text import TfidfVectorizer
-        from sklearn.metrics.pairwise import cosine_similarity
-
         expected = str(case.expected or "")
         if not output.strip() or not expected.strip():
             return ScoreOutcome(
@@ -31,15 +29,7 @@ class SemanticSimilarityScorer:
                 reason="empty output or expected text",
             )
 
-        vectorizer = TfidfVectorizer()
-        try:
-            matrix = vectorizer.fit_transform([expected, output])
-        except ValueError:
-            # Both strings reduced to nothing after tokenization (e.g. pure punctuation).
-            return ScoreOutcome(scorer=self.name, score=0.0, passed=False, reason="no shared vocabulary")
-
-        # Clamp: floating-point error can push cosine similarity a hair past 1.0.
-        similarity = max(0.0, min(1.0, float(cosine_similarity(matrix[0], matrix[1])[0][0])))
+        similarity = tfidf_cosine_similarity(expected, output)
         passed = similarity >= self.threshold
         return ScoreOutcome(
             scorer=self.name,

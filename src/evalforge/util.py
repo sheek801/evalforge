@@ -22,3 +22,22 @@ def load_callable_or_instance(target: str) -> Any:
     for part in attr_name.split("."):
         obj = getattr(obj, part)
     return obj() if isinstance(obj, type) else obj
+
+
+def tfidf_cosine_similarity(a: str, b: str) -> float:
+    """Cosine similarity between two strings over a TF-IDF vector space fit on
+    just the two of them. Shared by SemanticSimilarityScorer and by example/
+    custom scorers that need a cheap, offline "are these about the same thing"
+    check (e.g. RAG faithfulness-to-source-passage)."""
+    from sklearn.feature_extraction.text import TfidfVectorizer
+    from sklearn.metrics.pairwise import cosine_similarity
+
+    if not a.strip() or not b.strip():
+        return 0.0
+    vectorizer = TfidfVectorizer()
+    try:
+        matrix = vectorizer.fit_transform([a, b])
+    except ValueError:
+        return 0.0  # both strings reduced to nothing after tokenization
+    similarity = float(cosine_similarity(matrix[0], matrix[1])[0][0])
+    return max(0.0, min(1.0, similarity))  # clamp floating-point overshoot past 1.0
