@@ -1,0 +1,23 @@
+name: rag-hallucinating
+description: >
+  The same pipeline and scorers as suite_faithful.yaml, but pointed at a
+  provider that fabricates answers for three fact-heavy topics instead of
+  grounding them in the retrieved passage. Diffing this run against the
+  faithful run's report is the point of this example -- see README.md.
+
+dataset: dataset.jsonl
+
+provider:
+  type: custom
+  target: examples.rag_faithfulness.system_under_test:hallucinating_provider
+
+scorers:
+  - type: regex_match
+  - type: semantic_similarity
+    threshold: 0.15
+  - type: python
+    target: examples.rag_faithfulness.custom_scorers:faithfulness_score
+    name: faithfulness
+
+concurrency: 8
+retries: 1

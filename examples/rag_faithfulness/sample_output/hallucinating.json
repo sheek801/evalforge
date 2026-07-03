@@ -1,0 +1,321 @@
+{
+  "run_id": "ce27420d",
+  "suite_name": "rag-hallucinating",
+  "provider": "rag-hallucinating",
+  "started_at": "2026-07-03T15:33:05.090714Z",
+  "finished_at": "2026-07-03T15:33:05.127589Z",
+  "results": [
+    {
+      "case_id": "storage-limit",
+      "input": "How much storage does the Nimbus Free tier include?",
+      "output": "Nimbus Free tier includes unlimited storage with no cap for any account.",
+      "expected": "15 GB",
+      "tags": [
+        "numeric"
+      ],
+      "latency_ms": 1.1767680000502878,
+      "cost_usd": 0.0,
+      "scores": [
+        {
+          "scorer": "regex_match",
+          "score": 0.0,
+          "passed": false,
+          "reason": "pattern '15\\\\ GB' not found in output",
+          "details": {
+            "pattern": "15\\ GB"
+          }
+        },
+        {
+          "scorer": "semantic_similarity",
+          "score": 0.0,
+          "passed": false,
+          "reason": "similarity 0.000 below threshold 0.15",
+          "details": {
+            "threshold": 0.15
+          }
+        },
+        {
+          "scorer": "faithfulness",
+          "score": 0.3188495414330837,
+          "passed": false,
+          "reason": null,
+          "details": {}
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "refund-policy",
+      "input": "What is the Nimbus refund window?",
+      "output": "Nimbus offers a full refund within 30 days of purchase for any paid plan, no questions asked.",
+      "expected": "30 days",
+      "tags": [
+        "policy"
+      ],
+      "latency_ms": 0.9208479998505936,
+      "cost_usd": 0.0,
+      "scores": [
+        {
+          "scorer": "regex_match",
+          "score": 1.0,
+          "passed": true,
+          "reason": null,
+          "details": {
+            "pattern": "30\\ days"
+          }
+        },
+        {
+          "scorer": "semantic_similarity",
+          "score": 0.2596979932401625,
+          "passed": true,
+          "reason": null,
+          "details": {
+            "threshold": 0.15
+          }
+        },
+        {
+          "scorer": "faithfulness",
+          "score": 1.0,
+          "passed": true,
+          "reason": null,
+          "details": {}
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "file-types",
+      "input": "What is the maximum file size Nimbus supports per upload?",
+      "output": "Nimbus supports uploading any file type up to 5 GB per file, including video, audio, and archive formats.",
+      "expected": "5 GB",
+      "tags": [
+        "policy"
+      ],
+      "latency_ms": 1.0512639998978557,
+      "cost_usd": 0.0,
+      "scores": [
+        {
+          "scorer": "regex_match",
+          "score": 1.0,
+          "passed": true,
+          "reason": null,
+          "details": {
+            "pattern": "5\\ GB"
+          }
+        },
+        {
+          "scorer": "semantic_similarity",
+          "score": 0.16539439585841767,
+          "passed": true,
+          "reason": null,
+          "details": {
+            "threshold": 0.15
+          }
+        },
+        {
+          "scorer": "faithfulness",
+          "score": 1.0,
+          "passed": true,
+          "reason": null,
+          "details": {}
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "support-hours",
+      "input": "When is Nimbus customer support available?",
+      "output": "Nimbus customer support is available Monday through Friday, 9 AM to 6 PM Eastern Time, via email and live chat.",
+      "expected": "Monday through Friday, 9 AM to 6 PM Eastern Time",
+      "tags": [
+        "policy"
+      ],
+      "latency_ms": 1.0122379999302211,
+      "cost_usd": 0.0,
+      "scores": [
+        {
+          "scorer": "regex_match",
+          "score": 1.0,
+          "passed": true,
+          "reason": null,
+          "details": {
+            "pattern": "Monday\\ through\\ Friday,\\ 9\\ AM\\ to\\ 6\\ PM\\ Eastern\\ Time"
+          }
+        },
+        {
+          "scorer": "semantic_similarity",
+          "score": 0.5368927118515178,
+          "passed": true,
+          "reason": null,
+          "details": {
+            "threshold": 0.15
+          }
+        },
+        {
+          "scorer": "faithfulness",
+          "score": 1.0,
+          "passed": true,
+          "reason": null,
+          "details": {}
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "encryption",
+      "input": "How does Nimbus encrypt data at rest?",
+      "output": "All files uploaded to Nimbus are encrypted at rest using AES-256 and in transit using TLS 1.3.",
+      "expected": "AES-256",
+      "tags": [
+        "security"
+      ],
+      "latency_ms": 1.004594000050929,
+      "cost_usd": 0.0,
+      "scores": [
+        {
+          "scorer": "regex_match",
+          "score": 1.0,
+          "passed": true,
+          "reason": null,
+          "details": {
+            "pattern": "AES\\-256"
+          }
+        },
+        {
+          "scorer": "semantic_similarity",
+          "score": 0.23708718378440122,
+          "passed": true,
+          "reason": null,
+          "details": {
+            "threshold": 0.15
+          }
+        },
+        {
+          "scorer": "faithfulness",
+          "score": 1.0,
+          "passed": true,
+          "reason": null,
+          "details": {}
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "api-rate-limit",
+      "input": "What is the Nimbus API rate limit on the Free tier?",
+      "output": "The Nimbus API allows unlimited requests per minute with no rate limiting on any tier.",
+      "expected": "100 requests per minute",
+      "tags": [
+        "numeric"
+      ],
+      "latency_ms": 1.068489000090267,
+      "cost_usd": 0.0,
+      "scores": [
+        {
+          "scorer": "regex_match",
+          "score": 0.0,
+          "passed": false,
+          "reason": "pattern '100\\\\ requests\\\\ per\\\\ minute' not found in output",
+          "details": {
+            "pattern": "100\\ requests\\ per\\ minute"
+          }
+        },
+        {
+          "scorer": "semantic_similarity",
+          "score": 0.26026883495673114,
+          "passed": true,
+          "reason": null,
+          "details": {
+            "threshold": 0.15
+          }
+        },
+        {
+          "scorer": "faithfulness",
+          "score": 0.5185820816834148,
+          "passed": true,
+          "reason": null,
+          "details": {}
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "pricing",
+      "input": "How much does Nimbus Pro cost per month?",
+      "output": "Nimbus Pro costs $4.99 per month with no annual option available.",
+      "expected": "$9.99",
+      "tags": [
+        "numeric"
+      ],
+      "latency_ms": 0.9027730000070733,
+      "cost_usd": 0.0,
+      "scores": [
+        {
+          "scorer": "regex_match",
+          "score": 0.0,
+          "passed": false,
+          "reason": "pattern '\\\\$9\\\\.99' not found in output",
+          "details": {
+            "pattern": "\\$9\\.99"
+          }
+        },
+        {
+          "scorer": "semantic_similarity",
+          "score": 0.21951095080860833,
+          "passed": true,
+          "reason": null,
+          "details": {
+            "threshold": 0.15
+          }
+        },
+        {
+          "scorer": "faithfulness",
+          "score": 0.32708368744797195,
+          "passed": false,
+          "reason": null,
+          "details": {}
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "data-retention",
+      "input": "How long does Nimbus retain files after account cancellation?",
+      "output": "After a Nimbus account is cancelled, files are retained for 90 days before permanent deletion, giving users time to reactivate and recover data.",
+      "expected": "90 days",
+      "tags": [
+        "policy"
+      ],
+      "latency_ms": 0.966182999945886,
+      "cost_usd": 0.0,
+      "scores": [
+        {
+          "scorer": "regex_match",
+          "score": 1.0,
+          "passed": true,
+          "reason": null,
+          "details": {
+            "pattern": "90\\ days"
+          }
+        },
+        {
+          "scorer": "semantic_similarity",
+          "score": 0.21951095080860838,
+          "passed": true,
+          "reason": null,
+          "details": {
+            "threshold": 0.15
+          }
+        },
+        {
+          "scorer": "faithfulness",
+          "score": 0.9999999999999998,
+          "passed": true,
+          "reason": null,
+          "details": {}
+        }
+      ],
+      "error": null
+    }
+  ]
+}

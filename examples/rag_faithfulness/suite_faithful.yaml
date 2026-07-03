@@ -1,0 +1,31 @@
+name: rag-faithful
+description: >
+  A tiny RAG pipeline over a fictional product's docs, always answering with
+  a sentence extracted verbatim from the top retrieved document.
+
+dataset: dataset.jsonl
+
+provider:
+  type: custom
+  target: examples.rag_faithfulness.system_under_test:faithful_provider
+
+scorers:
+  # Does the output literally contain the key fact?
+  - type: regex_match
+  # Is the output topically close to the gold answer?
+  - type: semantic_similarity
+    # Threshold is low on purpose: expected answers here are short ("5 GB"),
+    # extracted answers are full sentences, and TF-IDF cosine similarity
+    # between a short and a long string is structurally low even when the
+    # short string is fully contained in the long one. regex_match and the
+    # custom faithfulness scorer below are the sharper checks for this suite;
+    # semantic_similarity is a secondary signal for drift, not the primary gate.
+    threshold: 0.15
+  # Is the output actually grounded in the retrieved source passage,
+  # independent of whether it happens to match the gold answer?
+  - type: python
+    target: examples.rag_faithfulness.custom_scorers:faithfulness_score
+    name: faithfulness
+
+concurrency: 8
+retries: 1
