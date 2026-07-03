@@ -108,6 +108,23 @@ async def test_python_scorer_accepts_bool_float_and_score_outcome():
 
 
 @pytest.mark.asyncio
+async def test_python_scorer_bool_and_float_failures_carry_a_reason():
+    """A bare bool/float return has no room for context, but the report
+    should still say *something* more useful than 'unspecified'."""
+    case = EvalCase(id="1", input="x")
+
+    bool_scorer = PythonScorer(fn=lambda case, output: False, name="format_check")
+    bool_outcome = await bool_scorer.score(case, "bad output")
+    assert bool_outcome.passed is False
+    assert bool_outcome.reason is not None and "format_check" in bool_outcome.reason
+
+    float_scorer = PythonScorer(fn=lambda case, output: 0.2, name="quality_check")
+    float_outcome = await float_scorer.score(case, "bad output")
+    assert float_outcome.passed is False
+    assert float_outcome.reason is not None and "0.2" in float_outcome.reason
+
+
+@pytest.mark.asyncio
 async def test_python_scorer_rejects_unsupported_return_type():
     def returns_string(case, output):
         return "not-a-valid-return"

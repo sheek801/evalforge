@@ -40,10 +40,13 @@ class PythonScorer:
         if isinstance(result, ScoreOutcome):
             return result
         if isinstance(result, bool):
-            return ScoreOutcome(scorer=self.name, score=1.0 if result else 0.0, passed=result)
+            reason = None if result else f"{self.name} returned False"
+            return ScoreOutcome(scorer=self.name, score=1.0 if result else 0.0, passed=result, reason=reason)
         if isinstance(result, int | float):
             score = float(result)
-            return ScoreOutcome(scorer=self.name, score=score, passed=score >= 0.5)
+            passed = score >= 0.5
+            reason = None if passed else f"{self.name} returned {score:.3f}, below the 0.5 pass threshold"
+            return ScoreOutcome(scorer=self.name, score=score, passed=passed, reason=reason)
         raise TypeError(
             f"Scorer function for '{self.name}' returned {type(result).__name__}; "
             "expected ScoreOutcome, bool, or float."
