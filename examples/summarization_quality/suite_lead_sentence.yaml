@@ -1,0 +1,22 @@
+name: summarization-lead-sentence
+description: >
+  Baseline extractive summarizer (returns the article's first sentence)
+  scored against a reference summary on both content and format.
+
+dataset: dataset.jsonl
+
+provider:
+  type: custom
+  target: examples.summarization_quality.summarizer:lead_sentence_summarizer
+
+scorers:
+  - type: semantic_similarity
+    threshold: 0.3
+  - type: python
+    target: examples.summarization_quality.custom_scorers:no_filler_preamble
+    name: no_filler_preamble
+  - type: python
+    target: examples.summarization_quality.custom_scorers:is_concise
+    name: is_concise
+
+concurrency: 8

@@ -1,0 +1,184 @@
+{
+  "run_id": "816cb285",
+  "suite_name": "summarization-verbose",
+  "provider": "verbose-summarizer",
+  "started_at": "2026-07-03T15:36:44.040540Z",
+  "finished_at": "2026-07-03T15:36:44.893340Z",
+  "results": [
+    {
+      "case_id": "quarterly-earnings",
+      "input": "Acme Robotics reported quarterly revenue of $340 million, up 18% year over year, driven by strong demand for its warehouse automation systems. The company also announced plans to open a new manufacturing facility in Ohio next year, which is expected to create 500 jobs. Shares rose 6% in after-hours trading following the announcement.",
+      "output": "Sure, here's a summary of the article:\n\nAcme Robotics reported quarterly revenue of $340 million, up 18% year over year, driven by strong demand for its warehouse automation systems. The company also announced plans to open a new manufacturing facility in Ohio next year, which is expected to create 500 jobs. Shares rose 6% in after-hours trading following the announcement.",
+      "expected": "Acme Robotics reported $340 million in quarterly revenue, up 18% year over year.",
+      "tags": [],
+      "latency_ms": 0.01232299996445363,
+      "cost_usd": 0.0,
+      "scores": [
+        {
+          "scorer": "semantic_similarity",
+          "score": 0.4112860715322011,
+          "passed": true,
+          "reason": null,
+          "details": {
+            "threshold": 0.3
+          }
+        },
+        {
+          "scorer": "no_filler_preamble",
+          "score": 0.0,
+          "passed": false,
+          "reason": "no_filler_preamble returned False",
+          "details": {}
+        },
+        {
+          "scorer": "is_concise",
+          "score": 0.0,
+          "passed": false,
+          "reason": "is_concise returned False",
+          "details": {}
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "product-launch",
+      "input": "Bluewave Software unveiled its new project management tool, Bluewave Flow, at a launch event on Tuesday. The tool integrates directly with calendar apps and uses automated scheduling to reduce meeting conflicts. Bluewave Flow will be available in beta starting next month, with a general release planned for early next year.",
+      "output": "Sure, here's a summary of the article:\n\nBluewave Software unveiled its new project management tool, Bluewave Flow, at a launch event on Tuesday. The tool integrates directly with calendar apps and uses automated scheduling to reduce meeting conflicts. Bluewave Flow will be available in beta starting next month, with a general release planned for early next year.",
+      "expected": "Bluewave Software launched a new project management tool called Bluewave Flow.",
+      "tags": [],
+      "latency_ms": 0.011742999959096778,
+      "cost_usd": 0.0,
+      "scores": [
+        {
+          "scorer": "semantic_similarity",
+          "score": 0.34536158365448566,
+          "passed": true,
+          "reason": null,
+          "details": {
+            "threshold": 0.3
+          }
+        },
+        {
+          "scorer": "no_filler_preamble",
+          "score": 0.0,
+          "passed": false,
+          "reason": "no_filler_preamble returned False",
+          "details": {}
+        },
+        {
+          "scorer": "is_concise",
+          "score": 0.0,
+          "passed": false,
+          "reason": "is_concise returned False",
+          "details": {}
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "research-study",
+      "input": "A new study from the University of Lakeside found that employees who took short walking breaks every two hours reported a 23% increase in self-rated focus compared to those who did not. The study followed 400 office workers over eight weeks. Researchers say the findings support workplace policies that encourage regular movement.",
+      "output": "Sure, here's a summary of the article:\n\nA new study from the University of Lakeside found that employees who took short walking breaks every two hours reported a 23% increase in self-rated focus compared to those who did not. The study followed 400 office workers over eight weeks. Researchers say the findings support workplace policies that encourage regular movement.",
+      "expected": "A study found that regular walking breaks improved employees' self-rated focus by 23%.",
+      "tags": [],
+      "latency_ms": 0.009066999837159528,
+      "cost_usd": 0.0,
+      "scores": [
+        {
+          "scorer": "semantic_similarity",
+          "score": 0.28880953151448696,
+          "passed": false,
+          "reason": "similarity 0.289 below threshold 0.3",
+          "details": {
+            "threshold": 0.3
+          }
+        },
+        {
+          "scorer": "no_filler_preamble",
+          "score": 0.0,
+          "passed": false,
+          "reason": "no_filler_preamble returned False",
+          "details": {}
+        },
+        {
+          "scorer": "is_concise",
+          "score": 0.0,
+          "passed": false,
+          "reason": "is_concise returned False",
+          "details": {}
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "merger-announcement",
+      "input": "Harborlight Media announced it will acquire streaming platform Vantix for $1.2 billion in an all-stock deal. The acquisition is expected to close in the second quarter, pending regulatory approval. Harborlight said the deal will expand its content library and add 40 million subscribers to its platform.",
+      "output": "Sure, here's a summary of the article:\n\nHarborlight Media announced it will acquire streaming platform Vantix for $1.2 billion in an all-stock deal. The acquisition is expected to close in the second quarter, pending regulatory approval. Harborlight said the deal will expand its content library and add 40 million subscribers to its platform.",
+      "expected": "Harborlight Media is acquiring streaming platform Vantix for $1.2 billion.",
+      "tags": [],
+      "latency_ms": 0.00932200009629014,
+      "cost_usd": 0.0,
+      "scores": [
+        {
+          "scorer": "semantic_similarity",
+          "score": 0.26718980670692405,
+          "passed": false,
+          "reason": "similarity 0.267 below threshold 0.3",
+          "details": {
+            "threshold": 0.3
+          }
+        },
+        {
+          "scorer": "no_filler_preamble",
+          "score": 0.0,
+          "passed": false,
+          "reason": "no_filler_preamble returned False",
+          "details": {}
+        },
+        {
+          "scorer": "is_concise",
+          "score": 0.0,
+          "passed": false,
+          "reason": "is_concise returned False",
+          "details": {}
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "policy-change",
+      "input": "The city council voted 7-2 on Wednesday to approve a new zoning ordinance that allows accessory dwelling units on single-family lots citywide. Supporters say the change will help address the housing shortage, while opponents raised concerns about neighborhood density. The ordinance takes effect in 60 days.",
+      "output": "Sure, here's a summary of the article:\n\nThe city council voted 7-2 on Wednesday to approve a new zoning ordinance that allows accessory dwelling units on single-family lots citywide. Supporters say the change will help address the housing shortage, while opponents raised concerns about neighborhood density. The ordinance takes effect in 60 days.",
+      "expected": "The city council approved a zoning ordinance allowing accessory dwelling units citywide.",
+      "tags": [],
+      "latency_ms": 0.007130999847504427,
+      "cost_usd": 0.0,
+      "scores": [
+        {
+          "scorer": "semantic_similarity",
+          "score": 0.3659062829001231,
+          "passed": true,
+          "reason": null,
+          "details": {
+            "threshold": 0.3
+          }
+        },
+        {
+          "scorer": "no_filler_preamble",
+          "score": 0.0,
+          "passed": false,
+          "reason": "no_filler_preamble returned False",
+          "details": {}
+        },
+        {
+          "scorer": "is_concise",
+          "score": 0.0,
+          "passed": false,
+          "reason": "is_concise returned False",
+          "details": {}
+        }
+      ],
+      "error": null
+    }
+  ]
+}

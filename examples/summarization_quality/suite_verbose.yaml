@@ -1,0 +1,24 @@
+name: summarization-verbose
+description: >
+  Same scorers as suite_lead_sentence.yaml, pointed at a summarizer that opens
+  with a chatty preamble and dumps the entire source article back out instead
+  of condensing it -- watch semantic_similarity stay reasonable while the
+  format scorers catch what it misses. See README.md.
+
+dataset: dataset.jsonl
+
+provider:
+  type: custom
+  target: examples.summarization_quality.summarizer:verbose_summarizer
+
+scorers:
+  - type: semantic_similarity
+    threshold: 0.3
+  - type: python
+    target: examples.summarization_quality.custom_scorers:no_filler_preamble
+    name: no_filler_preamble
+  - type: python
+    target: examples.summarization_quality.custom_scorers:is_concise
+    name: is_concise
+
+concurrency: 8
